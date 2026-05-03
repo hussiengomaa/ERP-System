@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnterpriseX | نظام إدارة الموارد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="login-container">
+        <div class="login-box">
+            <h1>Enterprise<span>X</span></h1>
+            <p>نظام إدارة المؤسسات المتكامل</p>
+            <form onsubmit="handleLogin(event)">
+                <input type="text" id="username" placeholder="اسم المستخدم (admin / hr / sales)" required>
+                <input type="password" id="password" placeholder="كلمة المرور (123)" required>
+                <button type="submit">تسجيل الدخول</button>
+            </form>
+            <div class="hint">جرب: admin/123 أو hr/123</div>
+        </div>
+    </div>
+
+    <div id="app-container" class="app-layout" style="display: none;">
+        
+        <aside class="sidebar">
+            <div class="brand">Enterprise<span>X</span></div>
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                <div class="info">
+                    <h4 id="current-user">User</h4>
+                    <span id="current-role">Role</span>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li onclick="loadModule('dashboard')" class="active"><i class="fa-solid fa-gauge"></i> نظرة عامة</li>
+                    <li onclick="loadModule('hr')" class="role-protected" data-roles="admin,hr"><i class="fa-solid fa-users"></i> الموارد البشرية (HR)</li>
+                    <li onclick="loadModule('inventory')" class="role-protected" data-roles="admin,sales"><i class="fa-solid fa-boxes-stacked"></i> المخزون والمبيعات</li>
+                    <li onclick="loadModule('finance')" class="role-protected" data-roles="admin"><i class="fa-solid fa-coins"></i> الحسابات والمالية</li>
+                </ul>
+            </nav>
+            <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
+        </aside>
+
+        <main id="main-content">
+            </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
